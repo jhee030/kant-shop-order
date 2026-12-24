@@ -36,8 +36,8 @@ for order in orders:
     total_item_price = 0
     for name in order["items"]:
         total_item_price += products[name]['price'] * order["items"][name]
-        if total_item_price >= 100000:
-            total_item_price -= total_item_price // 10
+    if total_item_price >= 100000:
+        total_item_price -= total_item_price // 10
     print(f"{total_item_price}원")
 
 
@@ -81,21 +81,27 @@ for order in orders:
 for name in totals.keys():
     print(f"{name}: {totals[name]}원")
 
-    
-
-
-
-
 print("\n=== 5. 주문액 순위 ===")
 ranked = []  # 이미 순위를 출력한 고객 이름
 # TODO 5. totals를 이용해 총 주문액이 큰 순서로 고객을 출력하세요.
 
+for ranking in range(1,len(totals)+1):
+    now_ranker = None # 현재 최상위 랭커를 담을 변수.
+    for name in totals: # totals를 다 돌며 비교하기
+        if name in ranked: # 이미 ranked에 이름이 있는 경우, 다음 경우로 넘어감, 즉 위 for문으로 돌아가 다음 순서로 넘어감
+            continue
 
-print("=== 6. 주문 처리 ===")
+        if now_ranker is None or totals[name] > totals[now_ranker]: # 가장 처음 경우 또는
+            now_ranker = name
+    ranked.append(now_ranker)
+
+    print(f"{ranking}위 {now_ranker}: {totals[now_ranker]}원")
+
+print("\n=== 6. 주문 처리 ===")
 # TODO 6. 1번 주문부터 재고를 확인하며 처리하세요.
 #         모든 상품의 재고가 충분하면 재고를 줄이고 "성공"을,
 #         하나라도 부족하면 재고를 그대로 두고 "취소"를 출력하세요.
 
 
-print("=== 7. 남은 재고 ===")
+print("\n=== 7. 남은 재고 ===")
 # TODO 7. 주문 처리가 끝난 뒤 상품별로 남은 재고를 출력하세요.
