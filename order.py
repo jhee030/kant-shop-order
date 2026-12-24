@@ -65,7 +65,7 @@ for order in orders:
     total_item_price = 0
 
     for name in order["items"]:
-            total_item_price += products[name]['price'] * order["items"][name]
+        total_item_price += products[name]['price'] * order["items"][name]
 
     if order["name"] not in totals:
         totals[order["name"]] = 0
@@ -76,6 +76,7 @@ for order in orders:
 
 for name in totals.keys():
     print(f"{name}: {totals[name]}원")
+
 
 print("\n=== 5. 주문액 순위 ===")
 ranked = []  # 이미 순위를 출력한 고객 이름
