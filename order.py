@@ -36,8 +36,8 @@ for order in orders:
     total_item_price = 0
     for name in order["items"]:
         total_item_price += products[name]['price'] * order["items"][name]
-        if total_item_price >= 100000:
-            total_item_price -= total_item_price // 10
+    if total_item_price >= 100000:
+        total_item_price -= total_item_price // 10
     print(f"{total_item_price}원")
 
 
