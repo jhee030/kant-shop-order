@@ -17,7 +17,7 @@ orders = [
     {"id": 6, "name": "영희", "items": {"키보드": 2, "마우스": 1}},
 ]
 
-print("=== 1. 주문별 금액 ===")
+print("\n=== 1. 주문별 금액 ===")
 # TODO 1. 주문마다 금액(가격 x 수량의 합)을 구해 출력하세요.
 
 for order in orders:
@@ -27,7 +27,7 @@ for order in orders:
         total_item_price += products[name]['price'] * order["items"][name]
     print(f"{total_item_price}원")
 
-print("=== 2. 할인 적용 ===")
+print("\n=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
 #         아니면 원래 금액을 출력하세요.
 
@@ -41,12 +41,27 @@ for order in orders:
     print(f"{total_item_price}원")
 
 
-print("=== 3. 상품별 주문 수량 ===")
+print("\n=== 3. 상품별 주문 수량 ===")
 counts = {}  # 예: {"키보드": 4, ...}
 # TODO 3. 상품별로 주문된 수량을 모두 더해 counts에 저장하고 출력하세요.
 
+for order in orders:
+    total_item_amount = 0
+    for name in order['items']:
+        if name not in counts:
+            counts[name] = 0
+            total_item_amount = order["items"][name]
+            counts[name] = total_item_amount
+        elif name in counts:
+            counts[name] += order["items"][name]
 
-print("=== 4. 고객별 총 주문액 ===")
+for product in products.keys():
+    print(f"{product}: ", end="")
+    print(f"{counts[product]}개")  
+
+
+
+print("\n=== 4. 고객별 총 주문액 ===")
 totals = {}  # 예: {"철수": 160000, ...}
 # TODO 4. 고객별로 주문 금액(할인 전)을 모두 더해 totals에 저장하고 출력하세요.
 
