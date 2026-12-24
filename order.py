@@ -65,8 +65,28 @@ print("\n=== 4. 고객별 총 주문액 ===")
 totals = {}  # 예: {"철수": 160000, ...}
 # TODO 4. 고객별로 주문 금액(할인 전)을 모두 더해 totals에 저장하고 출력하세요.
 
+for order in orders:
+    total_item_price = 0
 
-print("=== 5. 주문액 순위 ===")
+    for name in order["items"]:
+            total_item_price += products[name]['price'] * order["items"][name]
+
+    if order["name"] not in totals:
+        totals[order["name"]] = 0
+        totals[order["name"]] = total_item_price
+    elif order["name"] in totals:
+
+        totals[order["name"]] += total_item_price
+
+for name in totals.keys():
+    print(f"{name}: {totals[name]}원")
+
+    
+
+
+
+
+print("\n=== 5. 주문액 순위 ===")
 ranked = []  # 이미 순위를 출력한 고객 이름
 # TODO 5. totals를 이용해 총 주문액이 큰 순서로 고객을 출력하세요.
 
