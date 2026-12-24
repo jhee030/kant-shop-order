@@ -46,14 +46,10 @@ counts = {}  # 예: {"키보드": 4, ...}
 # TODO 3. 상품별로 주문된 수량을 모두 더해 counts에 저장하고 출력하세요.
 
 for order in orders:
-    total_item_amount = 0
     for name in order['items']:
         if name not in counts:
             counts[name] = 0
-            total_item_amount = order["items"][name]
-            counts[name] = total_item_amount
-        elif name in counts:
-            counts[name] += order["items"][name]
+        counts[name] += order["items"][name]
 
 for product in products.keys():
     print(f"{product}: ", end="")
