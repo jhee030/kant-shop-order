@@ -69,10 +69,7 @@ for order in orders:
 
     if order["name"] not in totals:
         totals[order["name"]] = 0
-        totals[order["name"]] = total_item_price
-    elif order["name"] in totals:
-
-        totals[order["name"]] += total_item_price
+    totals[order["name"]] += total_item_price
 
 for name in totals.keys():
     print(f"{name}: {totals[name]}원")
